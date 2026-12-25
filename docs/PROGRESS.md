@@ -1,29 +1,33 @@
-# Implementation plan and progress
+# Platform progress
 
-The supplied brief describes a multi-phase production platform. The editorial foundation now supports Supabase sign-in and role-authorized plain-text publication management when configured. Payment and pastoral data collection remain unavailable.
+The site is a working editorial foundation, not yet the complete platform described in the original brief. The ministry administrator has confirmed sign-in and publishing a homepage image. Other production workflows and permissions need individual end-to-end verification.
 
-## Foundation implemented
-- Next.js App Router, strict TypeScript, responsive visual system, navigation and public landing page.
-- Official supplied logo, informational routes and explicit empty states.
-- Initial database design and configuration inventory below.
-- Supabase-backed article, devotional and news publishing with draft, scheduled, published and archived states; public homepage feed and individual reading pages.
-- Protected editorial admin using Supabase Auth and database-enforced role checks; one-hour maximum session without refresh.
-- Programme creation and editing, scheduled publication, public event pages, upcoming listings and a limited past-programme archive. These require migration `202612250003_events.sql` and have not yet been tested against a configured Supabase project.
-- Public title search for articles, devotionals, news and programmes. Search uses anonymous database permissions and needs a configured database and events migration; additional content types and full-text indexing remain outstanding.
-- UTC parsing for publication and programme dates, with unit tests for timezone interpretation and invalid calendar dates.
-- Supports Supabase publishable keys and legacy anon keys. The supplied project's Auth health endpoint responds successfully, publication and event tables respond through the public API, and the user reported setting up an administrator. Production sign-in was confirmed by the user.
-- A private shared media-library implementation with direct signed uploads and administrator-only downloads is prepared. The separate Storage migration still needs to be applied to the existing project, and upload, download and access-denial flows need end-to-end verification. See the README for limitations.
+## Available
 
-## Route plan
-- Public: `/`, `/about`, `/media`, `/events`, `/articles`, `/bookstore`, `/get-involved`, `/give`, `/privacy`, `/terms`.
-- Future public detail routes: `/media/audio/[slug]`, `/media/video/[slug]`, `/events/[slug]`, `/articles/[slug]`, `/bookstore/[slug]`, `/gallery/[slug]` and `/search`.
-- Future private routes: `/admin` and protected management modules, plus server-side payment and webhook endpoints.
+- Responsive public website, fixed navigation and ministry contact details.
+- Supabase-authenticated content dashboard, with database-enforced editor checks and draft, scheduled, published and archived statuses.
+- Plain-text articles, devotionals and news with individual public pages.
+- Events with dates, time zones, venues, descriptions, flyers and captions; the three most recently created released events appear on the homepage; event pages offer calendar downloads.
+- Private media library with authorized uploads, and selected media published as homepage and About images, event flyers, sermon recordings, book covers or gallery items.
+- Homepage hero and welcome text, and About page text and image editing.
+- Audio/video sermon listings, individual gallery images with captions, and book listings with external Amazon, Selar and other checkout links.
+- Public title search for released articles, events, sermons and books. Results link to the relevant public page or section.
+- Unit tests for date parsing, upload metadata, checkout URL validation, search query validation, calendar output and Supabase headers.
 
-## Data design
-The first migration establishes roles, profiles, site settings and editorial content with restrictive row-level security. Subsequent migrations must add normalized media, events and registrations, products and variants, orders and payments, giving, consent-based pastoral workflows, subscriptions, and audit records. All public queries must enforce published status and publication time. Sensitive submissions, finance, and unpublished records must never use public policies. Service credentials must remain server-side.
+## Configuration and verification
 
-## Configuration required
-Supabase project URL, anonymous key, server-only service role key and storage buckets; a verified site domain; official copy and imagery; YouTube channel settings; Flutterwave credentials and webhook secret; Resend API key and verified sender. Do not deploy donation or payment flows before independent security review and end-to-end verification.
+- The existing production project was reported to have migrations through 008 applied in the SQL Editor. SQL Editor execution does not register Supabase CLI migration history.
+- Confirm each publish workflow on the deployed site, including drafts, scheduled publication, public playback, checkout links and unauthenticated access restrictions.
+- Contact information has been supplied; official ministry history, leadership details and remaining copy still need review.
+- Configure and verify a final domain, Supabase auth URLs, backup and recovery procedures, and access controls for all administrators.
 
 ## Outstanding work
-Most CMS modules, MFA and session refresh, media publishing, real content, forms and consent workflows, event registration, commerce, payments, email, full search coverage, analytics, PWA, accessibility audit and automated workflow tests remain to be built. The media library is limited to 100 listed items and 50 MiB per upload; it lacks asset deletion, editing, scanning, alternate text, resumable uploads and connections to published pages. Programme listings are limited to 100 upcoming and 100 past records, without pagination; registration, artwork, speakers, calendar links and recurring programmes are not yet implemented. The editorial module does not yet support rich text, categories, images, deletion, audit logs or a visual homepage editor. The design uses CSS rather than the requested Tailwind and does not yet include Framer Motion, React Hook Form or Zod. No phase is declared complete.
+
+- Event registration, capacity and confirmations; contact and pastoral forms; testimonies and moderation; discipleship, volunteer and partnership workflows.
+- On-site commerce and giving, orders, inventory, secure payment verification, private digital delivery and transactional emails. External book links do not constitute an integrated checkout.
+- YouTube and livestream integration, sermon series and speakers, albums, persistent playback and media search or deletion. Uploads are limited to 50 MiB and the pickers list the 100 most recent files.
+- Rich text, article images, categories, deletion and broader page, navigation and footer editing. Search currently matches titles only and caps article and event results at 20 each and sermon and book results at 40 combined.
+- Fine-grained roles, MFA, audit logs, session improvements, rate limits, backups, a security review and workflow-level integration tests.
+- Privacy and terms review, SEO coverage, full accessibility and performance review, analytics, newsletter, PWA and updated deployment documentation.
+
+No project phase is declared complete solely on the basis of code existing. Do not collect sensitive pastoral data or launch payment processing before the related access controls and workflows are implemented and verified.
