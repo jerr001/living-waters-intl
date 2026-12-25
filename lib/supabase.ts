@@ -1,16 +1,14 @@
 import 'server-only';
 import { cookies } from 'next/headers';
+import { supabaseHeaders } from './supabase-headers';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '');
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const configured = Boolean(url && key);
 
 export async function supabase(path: string, options: RequestInit = {}, token?: string) {
   if (!url || !key) throw new Error('Supabase is not configured');
-  const headers = new Headers(options.headers);
-  headers.set('apikey', key);
-  headers.set('Authorization', `Bearer ${token || key}`);
-  if (options.body) headers.set('Content-Type', 'application/json');
+  const headers = supabaseHeaders(key, options.headers, token, Boolean(options.body));
   return fetch(`${url}${path}`, { ...options, headers, cache: 'no-store' });
 }
 

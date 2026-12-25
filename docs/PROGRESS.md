@@ -11,6 +11,7 @@ The supplied brief describes a multi-phase production platform. The editorial fo
 - Programme creation and editing, scheduled publication, public event pages, upcoming listings and a limited past-programme archive. These require migration `202612250003_events.sql` and have not yet been tested against a configured Supabase project.
 - Public title search for articles, devotionals, news and programmes. Search uses anonymous database permissions and needs a configured database and events migration; additional content types and full-text indexing remain outstanding.
 - UTC parsing for publication and programme dates, with unit tests for timezone interpretation and invalid calendar dates.
+- Supports Supabase publishable keys and legacy anon keys. The supplied project's Auth health endpoint responds successfully; the application tables were not available through its public API when checked. A single-transaction bootstrap script and explicit Data API grants are prepared but not yet applied.
 
 ## Route plan
 - Public: `/`, `/about`, `/media`, `/events`, `/articles`, `/bookstore`, `/get-involved`, `/give`, `/privacy`, `/terms`.
