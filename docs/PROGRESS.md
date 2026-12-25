@@ -8,6 +8,7 @@ The supplied brief describes a multi-phase production platform. The editorial fo
 - Initial database design and configuration inventory below.
 - Supabase-backed article, devotional and news publishing with draft, scheduled, published and archived states; public homepage feed and individual reading pages.
 - Protected editorial admin using Supabase Auth and database-enforced role checks; one-hour maximum session without refresh.
+- Programme creation and editing, scheduled publication, public event pages, upcoming listings and a limited past-programme archive. These require migration `202612250003_events.sql` and have not yet been tested against a configured Supabase project.
 
 ## Route plan
 - Public: `/`, `/about`, `/media`, `/events`, `/articles`, `/bookstore`, `/get-involved`, `/give`, `/privacy`, `/terms`.
@@ -21,4 +22,4 @@ The first migration establishes roles, profiles, site settings and editorial con
 Supabase project URL, anonymous key, server-only service role key and storage buckets; a verified site domain; official copy and imagery; YouTube channel settings; Flutterwave credentials and webhook secret; Resend API key and verified sender. Do not deploy donation or payment flows before independent security review and end-to-end verification.
 
 ## Outstanding work
-Most CMS modules, MFA and session refresh, media library, real content, forms and consent workflows, event registration, commerce, payments, email, search, analytics, PWA, accessibility audit and automated workflow tests remain to be built. The editorial module does not yet support rich text, categories, images, deletion, audit logs or a visual homepage editor. The design uses CSS rather than the requested Tailwind and does not yet include Framer Motion, React Hook Form or Zod. No phase is declared complete.
+Most CMS modules, MFA and session refresh, media library, real content, forms and consent workflows, event registration, commerce, payments, email, search, analytics, PWA, accessibility audit and automated workflow tests remain to be built. Programme listings are limited to 100 upcoming and 100 past records, without pagination; registration, artwork, speakers, calendar links and recurring programmes are not yet implemented. The editorial module does not yet support rich text, categories, images, deletion, audit logs or a visual homepage editor. The design uses CSS rather than the requested Tailwind and does not yet include Framer Motion, React Hook Form or Zod. No phase is declared complete.
