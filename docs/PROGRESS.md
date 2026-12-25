@@ -1,11 +1,13 @@
 # Implementation plan and progress
 
-The supplied brief describes a multi-phase production platform. This initial foundation is deliberately limited: no payment, pastoral data collection, authentication, CMS, or content publishing is represented as functional.
+The supplied brief describes a multi-phase production platform. The editorial foundation now supports Supabase sign-in and role-authorized plain-text publication management when configured. Payment and pastoral data collection remain unavailable.
 
 ## Foundation implemented
 - Next.js App Router, strict TypeScript, responsive visual system, navigation and public landing page.
 - Official supplied logo, informational routes and explicit empty states.
 - Initial database design and configuration inventory below.
+- Supabase-backed article, devotional and news publishing with draft, scheduled, published and archived states; public homepage feed and individual reading pages.
+- Protected editorial admin using Supabase Auth and database-enforced role checks; one-hour maximum session without refresh.
 
 ## Route plan
 - Public: `/`, `/about`, `/media`, `/events`, `/articles`, `/bookstore`, `/get-involved`, `/give`, `/privacy`, `/terms`.
@@ -19,4 +21,4 @@ The first migration establishes roles, profiles, site settings and editorial con
 Supabase project URL, anonymous key, server-only service role key and storage buckets; a verified site domain; official copy and imagery; YouTube channel settings; Flutterwave credentials and webhook secret; Resend API key and verified sender. Do not deploy donation or payment flows before independent security review and end-to-end verification.
 
 ## Outstanding work
-The CMS and all authenticated administration, Supabase connection and policies beyond the initial schema, media library, real content, forms and consent workflows, event registration, commerce, payments, email, search, analytics, PWA, accessibility audit and automated workflow tests remain to be built. The design uses CSS rather than the requested Tailwind and does not yet include Framer Motion, React Hook Form or Zod. No phase is declared complete.
+Most CMS modules, MFA and session refresh, media library, real content, forms and consent workflows, event registration, commerce, payments, email, search, analytics, PWA, accessibility audit and automated workflow tests remain to be built. The editorial module does not yet support rich text, categories, images, deletion, audit logs or a visual homepage editor. The design uses CSS rather than the requested Tailwind and does not yet include Framer Motion, React Hook Form or Zod. No phase is declared complete.

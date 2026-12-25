@@ -6,4 +6,20 @@ An initial Next.js foundation for the ministry platform. This is not yet a produ
 
 Install Node.js 20.9 or later, run `npm install`, then `npm run dev`. Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm run build` for checks.
 
-Copy `.env.example` to `.env.local` when integrations are implemented. Never commit secrets. The SQL migration is a preliminary schema, not a complete Supabase setup; review policies and configure backups before applying it. Official ministry content and contact information must be supplied before publication.
+## Editorial setup
+
+Create a Supabase project and apply the SQL migrations in `supabase/migrations` in filename order. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the project's URL and anon key. These public values are protected by row-level security; never put a service role key in a `NEXT_PUBLIC_` variable. Create an email/password user in Supabase Authentication, confirm the user's email, then execute the following in the Supabase SQL editor, replacing the UUID with that user's ID:
+
+```sql
+insert into public.profiles (id, display_name)
+values ('USER-UUID-HERE', 'Administrator') on conflict (id) do nothing;
+insert into public.user_roles (user_id, role_id)
+select 'USER-UUID-HERE'::uuid, id from public.roles where name = 'super_admin'
+on conflict do nothing;
+```
+
+Visit `/admin` and sign in. Editors can create and update plain-text articles, devotionals and news, and archive records. Publication times are entered in UTC. Drafts and future-dated records are hidden by database policies. Sessions expire after at most one hour; sign in again when prompted. Restrict Supabase's auth settings and protect administrator accounts; MFA and full administration are not yet implemented. Never commit secrets. The migrations cover only the editorial foundation; review policies and configure backups before applying them. Official ministry content and contact information must be supplied before publication.
+
+## Vercel deployment
+
+Import `jerr001/living-waters-intl` into Vercel as a Next.js project, select the `main` branch, and deploy with the default build settings (`npm run build`). Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Vercel project's environment variables before deploying the editorial features; redeploy after changing them. The public site can render its unconfigured state without these variables. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin when known. Configure the custom domain and Supabase Auth URL settings in their respective dashboards. The site is a foundation: giving, event registration, pastoral forms and commerce remain unavailable until implemented and reviewed.
