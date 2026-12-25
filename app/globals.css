@@ -42,3 +42,5 @@ body{padding-top:88px}
 .event-archive-heading{margin-top:70px}
 .nav-search{display:inline-flex;align-items:center;justify-content:center}.nav-search.is-active{color:var(--blue)}
 .search-form{margin-top:30px;max-width:560px}.search-form label{display:block;margin-bottom:10px;font-size:13px;font-weight:700}.search-form>div{display:flex}.search-form input{min-width:0;flex:1;padding:15px;border:1px solid #fff;font:inherit}.search-form button{border:0;padding:15px 22px;background:var(--cyan);color:var(--navy);font-weight:700;cursor:pointer}
+
+.admin-nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px;padding:10px;background:#edf4f8}.admin-nav a{padding:12px 14px;font-size:13px;font-weight:700;color:#31516b}.admin-nav a[aria-current=page]{background:#061638;color:white}.site-image{display:block;max-width:100%;height:auto;object-fit:cover}.event-flyer{margin:0 0 28px}.event-flyer figcaption{color:#68768a;font-size:14px;margin-top:8px}.event-thumbnail{display:block;width:min(300px,100%);height:auto;margin-bottom:20px}.admin-form small a{text-decoration:underline;color:#0079d8}
