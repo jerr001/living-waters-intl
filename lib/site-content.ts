@@ -1,7 +1,7 @@
 import 'server-only';
 import { configured, supabase } from './supabase';
 import { validMediaPath } from './media-validation';
-export type SiteSettings = { headline?: string; copy?: string; welcome_heading?: string; welcome_text?: string; title?: string; intro?: string; vision?: string; faith?: string; story?: string; image_path?: string; image_alt?: string };
+export type SiteSettings = { headline?: string; copy?: string; welcome_heading?: string; welcome_text?: string; title?: string; intro?: string; vision?: string; faith?: string; story?: string; image_path?: string; image_alt?: string; hero_button_label?: string; hero_button_path?: string; prayer_heading?: string; prayer_text?: string; prayer_button_label?: string; prayer_button_path?: string; giving_heading?: string; giving_text?: string; giving_button_label?: string; giving_button_path?: string; contact_email?: string; contact_phone?: string; contact_x_url?: string };
 export async function siteSettings(token?: string): Promise<Record<string, SiteSettings>> {
  if (!configured) return {};
  try {
