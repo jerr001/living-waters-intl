@@ -11,12 +11,13 @@ The site is a working editorial foundation, not yet the complete platform descri
 - Private media library with authorized uploads, and selected media published as homepage and About images, event flyers, sermon recordings, book covers or gallery items.
 - Homepage hero and welcome text, and About page text and image editing.
 - Audio/video sermon listings including manually added YouTube videos (after migration 009), individual gallery images with captions, and book listings with external Amazon, Selar and other checkout links.
+- Devotional likes and comments, with editor approval before comments are public (migration 010). Likes are limited per browser, not verified per person; rate limits are basic and require production verification.
 - Public title search for released articles, events, sermons and books. Results link to the relevant public page or section.
-- Unit tests for date parsing, upload metadata, checkout URL validation, search query validation, calendar output, YouTube URL validation and Supabase headers.
+- Unit tests for date parsing, upload metadata, checkout URL validation, search query validation, calendar output, YouTube URL and devotional input validation, and Supabase headers.
 
 ## Configuration and verification
 
-- The existing production project was reported to have migrations through 008 applied in the SQL Editor; migration 009 is needed for YouTube links. SQL Editor execution does not register Supabase CLI migration history.
+- The existing production project was reported to have migrations through 009 applied in the SQL Editor; migration 010 is needed for devotional likes and comments. SQL Editor execution does not register Supabase CLI migration history.
 - Confirm each publish workflow on the deployed site, including drafts, scheduled publication, public playback, checkout links and unauthenticated access restrictions.
 - Contact information has been supplied; official ministry history, leadership details and remaining copy still need review.
 - Configure and verify a final domain, Supabase auth URLs, backup and recovery procedures, and access controls for all administrators.
