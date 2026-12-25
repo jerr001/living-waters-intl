@@ -10,6 +10,7 @@ The supplied brief describes a multi-phase production platform. The editorial fo
 - Protected editorial admin using Supabase Auth and database-enforced role checks; one-hour maximum session without refresh.
 - Programme creation and editing, scheduled publication, public event pages, upcoming listings and a limited past-programme archive. These require migration `202612250003_events.sql` and have not yet been tested against a configured Supabase project.
 - Public title search for articles, devotionals, news and programmes. Search uses anonymous database permissions and needs a configured database and events migration; additional content types and full-text indexing remain outstanding.
+- UTC parsing for publication and programme dates, with unit tests for timezone interpretation and invalid calendar dates.
 
 ## Route plan
 - Public: `/`, `/about`, `/media`, `/events`, `/articles`, `/bookstore`, `/get-involved`, `/give`, `/privacy`, `/terms`.

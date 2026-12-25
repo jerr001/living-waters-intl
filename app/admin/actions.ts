@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { adminToken, configured, supabase } from '@/lib/supabase';
+import { parseUtcDateTime } from '@/lib/dates';
 
 export async function login(form: FormData) {
   if (!configured) redirect('/admin?error=unconfigured');
@@ -35,8 +36,9 @@ export async function savePublication(form: FormData) {
   const excerpt = String(form.get('excerpt') || '').trim();
   const body = String(form.get('body') || '').trim();
   const date = String(form.get('published_at') || '').trim();
-  if (!title || title.length > 200 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120 || !['article','devotional','news'].includes(kind) || !['draft','scheduled','published','archived'].includes(status) || excerpt.length > 1000 || body.length > 100000 || (id && !/^[0-9a-f-]{36}$/i.test(id)) || (date && !Number.isFinite(Date.parse(date))) || (['published','scheduled'].includes(status) && !date)) redirect('/admin?error=validation');
-  const payload = { title, slug, kind, status, excerpt, body, published_at: date ? new Date(date).toISOString() : null, updated_at: new Date().toISOString() };
+  const publicationTime = date ? parseUtcDateTime(date) : null;
+  if (!title || title.length > 200 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120 || !['article','devotional','news'].includes(kind) || !['draft','scheduled','published','archived'].includes(status) || excerpt.length > 1000 || body.length > 100000 || (id && !/^[0-9a-f-]{36}$/i.test(id)) || (date && !publicationTime) || (['published','scheduled'].includes(status) && !publicationTime)) redirect('/admin?error=validation');
+  const payload = { title, slug, kind, status, excerpt, body, published_at: publicationTime, updated_at: new Date().toISOString() };
   const response = await supabase(`/rest/v1/publications${id ? `?id=eq.${encodeURIComponent(id)}` : ''}`, { method: id ? 'PATCH' : 'POST', body: JSON.stringify(payload), headers: { Prefer: 'return=minimal' } }, token);
   if (!response.ok) redirect('/admin?error=save');
   revalidatePath('/articles');

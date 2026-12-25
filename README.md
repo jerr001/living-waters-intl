@@ -4,7 +4,7 @@ An initial Next.js foundation for the ministry platform. This is not yet a produ
 
 ## Local development
 
-Install Node.js 20.9 or later, run `npm install`, then `npm run dev`. Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm run build` for checks.
+Install Node.js 20.9 or later, run `npm install`, then `npm run dev`. Open http://localhost:3000. Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` for checks.
 
 ## Editorial setup
 
