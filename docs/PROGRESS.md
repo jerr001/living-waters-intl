@@ -10,13 +10,13 @@ The site is a working editorial foundation, not yet the complete platform descri
 - Events with dates, time zones, venues, descriptions, flyers and captions; the three most recently created released events appear on the homepage; event pages offer calendar downloads.
 - Private media library with authorized uploads, and selected media published as homepage and About images, event flyers, sermon recordings, book covers or gallery items.
 - Homepage hero and welcome text, and About page text and image editing.
-- Audio/video sermon listings, individual gallery images with captions, and book listings with external Amazon, Selar and other checkout links.
+- Audio/video sermon listings including manually added YouTube videos (after migration 009), individual gallery images with captions, and book listings with external Amazon, Selar and other checkout links.
 - Public title search for released articles, events, sermons and books. Results link to the relevant public page or section.
-- Unit tests for date parsing, upload metadata, checkout URL validation, search query validation, calendar output and Supabase headers.
+- Unit tests for date parsing, upload metadata, checkout URL validation, search query validation, calendar output, YouTube URL validation and Supabase headers.
 
 ## Configuration and verification
 
-- The existing production project was reported to have migrations through 008 applied in the SQL Editor. SQL Editor execution does not register Supabase CLI migration history.
+- The existing production project was reported to have migrations through 008 applied in the SQL Editor; migration 009 is needed for YouTube links. SQL Editor execution does not register Supabase CLI migration history.
 - Confirm each publish workflow on the deployed site, including drafts, scheduled publication, public playback, checkout links and unauthenticated access restrictions.
 - Contact information has been supplied; official ministry history, leadership details and remaining copy still need review.
 - Configure and verify a final domain, Supabase auth URLs, backup and recovery procedures, and access controls for all administrators.
@@ -25,7 +25,7 @@ The site is a working editorial foundation, not yet the complete platform descri
 
 - Event registration, capacity and confirmations; contact and pastoral forms; testimonies and moderation; discipleship, volunteer and partnership workflows.
 - On-site commerce and giving, orders, inventory, secure payment verification, private digital delivery and transactional emails. External book links do not constitute an integrated checkout.
-- YouTube and livestream integration, sermon series and speakers, albums, persistent playback and media search or deletion. Uploads are limited to 50 MiB and the pickers list the 100 most recent files.
+- YouTube channel and playlist synchronization, livestream integration, sermon series and speakers, albums, persistent playback and media search or deletion. Uploads are limited to 50 MiB and the pickers list the 100 most recent files.
 - Rich text, article images, categories, deletion and broader page, navigation and footer editing. Search currently matches titles only and caps article and event results at 20 each and sermon and book results at 40 combined.
 - Fine-grained roles, MFA, audit logs, session improvements, rate limits, backups, a security review and workflow-level integration tests.
 - Privacy and terms review, SEO coverage, full accessibility and performance review, analytics, newsletter, PWA and updated deployment documentation.
