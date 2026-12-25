@@ -10,3 +10,32 @@ body{padding-top:88px}
 .skip{position:fixed}
 .content-block{scroll-margin-top:100px}
 @media(max-width:800px){html{scroll-padding-top:86px}body{padding-top:74px}.content-block{scroll-margin-top:86px}}
+
+/* Current location and gentle interaction cues */
+.desktop-nav .nav-link{position:relative;transition:color .2s ease}
+.desktop-nav .nav-link::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.desktop-nav .nav-link:hover::after,.desktop-nav .nav-link:focus-visible::after,.desktop-nav .nav-link.is-active::after{transform:scaleX(1)}
+.desktop-nav .nav-link.is-active,.dropdown a.is-active,.mobile-menu a.is-active{color:var(--blue)}
+.dropdown a.is-active,.mobile-sub a.is-active{font-weight:700}
+.nav-give.is-active{background:var(--blue);box-shadow:inset 0 -3px var(--cyan)}
+.mobile-menu nav>div>a.is-active,.mobile-menu nav>a.is-active{border-left:3px solid var(--blue);padding-left:10px}
+.button,.nav-give{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.button:hover,.nav-give:hover{transform:translateY(-2px)}
+.latest-list>a,.underlined-link,.dropdown a{transition:color .2s ease,background-color .2s ease}
+.latest-list>a:hover,.underlined-link:hover{color:var(--blue)}
+.latest-list .arrow,.button span,.underlined-link span{display:inline-block;transition:transform .2s ease}
+.latest-list>a:hover .arrow,.button:hover span,.underlined-link:hover span{transform:translate(4px,-4px)}
+.hero-content>.eyebrow,.hero-content h1,.hero-copy,.hero-content .actions{animation:arrive .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-content h1{animation-delay:.08s}.hero-copy{animation-delay:.15s}.hero-content .actions{animation-delay:.22s}
+.halo{animation:water-drift 12s ease-in-out infinite alternate}.halo-two{animation-delay:-4s}.halo-three{animation-delay:-8s}
+.feature-rings,.water-line{animation:soft-pulse 8s ease-in-out infinite alternate}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes water-drift{from{transform:rotate(-28deg) translateY(-8px)}to{transform:rotate(-24deg) translateY(8px)}}
+@keyframes soft-pulse{from{opacity:.65}to{opacity:1}}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .latest-grid,.welcome-grid,.empty-event,.prayer-inner,.giving>div{animation:section-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  }
+}
+@keyframes section-arrive{from{opacity:.82;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-content>.eyebrow,.hero-content h1,.hero-copy,.hero-content .actions,.halo,.feature-rings,.water-line{animation:none}.button,.nav-give,.latest-list .arrow,.button span,.underlined-link span{transition:none}.button:hover,.nav-give:hover,.latest-list>a:hover .arrow,.button:hover span,.underlined-link:hover span{transform:none}}
