@@ -100,3 +100,41 @@ body{padding-top:88px}
 
 /* Keep line breaks entered in editable website text. */
 .editable-heading,.hero-copy,.welcome-copy>p:not(.eyebrow),.prayer p:not(.eyebrow),.giving p,.inner-hero h1,.inner-hero>div>p:last-child,.content-block p{white-space:pre-line}
+
+/* Theme control is available on every page and screen size. */
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid #c5d4df;border-radius:8px;background:#fff;color:#10203b;font:600 12px Arial,Helvetica,sans-serif;cursor:pointer}
+.theme-toggle:hover{background:#edf5fa}.theme-toggle:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0079d8;outline-offset:3px}
+.theme-icon{display:flex}.brand img{background:white}
+@media(max-width:1050px){.theme-label{display:none}.theme-toggle{min-width:42px;padding:8px}}
+
+/* Surfaces, supporting text, controls and borders are adjusted together. */
+html[data-theme=dark]{color-scheme:dark;--ink:#e8f2f9;--muted:#b6c8d7;--pale:#142a41}
+html[data-theme=dark] body{background:#091728;color:var(--ink)}
+html[data-theme=dark] .header,html[data-theme=dark] .dropdown,html[data-theme=dark] .mobile-menu nav{background:#10243a;color:#edf6fb}
+html[data-theme=dark] .header{box-shadow:0 1px 0 #3a5268}
+html[data-theme=dark] .brand img{border-radius:4px}
+html[data-theme=dark] .theme-toggle,html[data-theme=dark] .admin-sidebar-toggle{background:#1b344c;color:#edf6fb;border-color:#70899c}
+html[data-theme=dark] .theme-toggle:hover,html[data-theme=dark] .dropdown a:hover{background:#29465e}
+html[data-theme=dark] .mobile-menu summary span{background:#edf6fb}
+html[data-theme=dark] .mobile-sub a,html[data-theme=dark] .admin-sidebar-current{color:#c4d8e5}
+html[data-theme=dark] .desktop-nav .nav-link.is-active,html[data-theme=dark] .dropdown a.is-active,html[data-theme=dark] .mobile-menu a.is-active,html[data-theme=dark] .nav-search.is-active,html[data-theme=dark] .desktop-nav>a:not(.nav-give):hover,html[data-theme=dark] .nav-group>a:hover{color:#91dcf6}
+html[data-theme=dark] .nav-give{background:#0878b9;color:white}
+html[data-theme=dark] .eyebrow:not(.light),html[data-theme=dark] .inner-aside span,html[data-theme=dark] .article-list small,html[data-theme=dark] .reading-date,html[data-theme=dark] .latest-list small,html[data-theme=dark] .featured-event-content .featured-event-date{color:#9bd8ef}
+html[data-theme=dark] .section h2 em,html[data-theme=dark] .welcome h2 em,html[data-theme=dark] .giving h2 em{color:#91d8f2}
+html[data-theme=dark] .welcome-copy>p:not(.eyebrow),html[data-theme=dark] .giving p,html[data-theme=dark] .resource-card p,html[data-theme=dark] .featured-event-content p,html[data-theme=dark] .event-flyer figcaption,html[data-theme=dark] .comment-list time,html[data-theme=dark] .moderation-list small,html[data-theme=dark] .moderation-status,html[data-theme=dark] .direct-upload p,html[data-theme=dark] .event-registration .admin-form small,html[data-theme=dark] .registration-settings small,html[data-theme=dark] .devotional-discussion .admin-form small{color:#c0d2df}
+html[data-theme=dark] .resource-card,html[data-theme=dark] .featured-event,html[data-theme=dark] .devotional-discussion,html[data-theme=dark] .event-registration{background:#162d43}
+html[data-theme=dark] .empty-event,html[data-theme=dark] .content-block,html[data-theme=dark] .article-list article,html[data-theme=dark] .admin-list li,html[data-theme=dark] .latest-list>a,html[data-theme=dark] .comment-list li,html[data-theme=dark] .moderation-list li,html[data-theme=dark] .mobile-menu nav>div,html[data-theme=dark] .mobile-menu nav>a{border-color:#425c70}
+html[data-theme=dark] .admin-form input,html[data-theme=dark] .admin-form textarea,html[data-theme=dark] .admin-form select{background:#0d2032;color:#f2f8fc;border-color:#839caf}
+html[data-theme=dark] .admin-form input::placeholder,html[data-theme=dark] .admin-form textarea::placeholder{color:#acc2d2;opacity:1}
+html[data-theme=dark] .admin-form button:not(.secondary-button),html[data-theme=dark] .devotional-like,html[data-theme=dark] .moderation-actions button,html[data-theme=dark] .registration-remove button{background:#08669b;color:#fff}
+html[data-theme=dark] .secondary-button,html[data-theme=dark] .admin-form .direct-upload-current button{background:#c4e6f5;color:#061638}
+html[data-theme=dark] .site-settings-group,html[data-theme=dark] .registration-settings{border-color:#70899c}
+html[data-theme=dark] .admin-list a,html[data-theme=dark] .admin-form small a,html[data-theme=dark] .moderation-list a,html[data-theme=dark] .content-block .contact-links a,html[data-theme=dark] .underlined-link:hover,html[data-theme=dark] .latest-list>a:hover{color:#8cdaff}
+html[data-theme=dark] .search-form input{background:#fff;color:#10203b}
+html[data-theme=dark] .skip{color:#061638}
+
+.resource-button:hover{background:#075981;color:#fff}
+html[data-theme=dark] .devotional-like[aria-pressed=true]{background:#bcecff;color:#061638}
+html[data-theme=dark] .underlined-link span{color:#8cdaff}
+html[data-theme=dark] .nav-give.is-active{background:#06669f;box-shadow:inset 0 -3px #8cdaff}
