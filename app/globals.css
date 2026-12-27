@@ -138,3 +138,6 @@ html[data-theme=dark] .skip{color:#061638}
 html[data-theme=dark] .devotional-like[aria-pressed=true]{background:#bcecff;color:#061638}
 html[data-theme=dark] .underlined-link span{color:#8cdaff}
 html[data-theme=dark] .nav-give.is-active{background:#06669f;box-shadow:inset 0 -3px #8cdaff}
+
+/* Render the original logo as a light mark on dark surfaces. */
+html[data-theme=dark] .brand img,.footer-logo{background:transparent;padding:0;filter:grayscale(1) invert(1) contrast(1.7) brightness(1.5);mix-blend-mode:screen}
