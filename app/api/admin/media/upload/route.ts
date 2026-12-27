@@ -21,5 +21,5 @@ export async function POST(request: NextRequest) {
   if (!uploadToken || !baseUrl || !publicKey) return NextResponse.json({ error: 'Unable to prepare an upload.' }, { status: 503 });
   const uploadUrl = new URL(`/storage/v1/object/upload/sign/ministry-media/${encodeURIComponent(filename)}`, baseUrl);
   uploadUrl.searchParams.set('token', uploadToken);
-  return NextResponse.json({ uploadUrl: uploadUrl.toString(), publicKey }, { headers: { 'Cache-Control': 'private, no-store' } });
+  return NextResponse.json({ uploadUrl: uploadUrl.toString(), publicKey, path: filename }, { headers: { 'Cache-Control': 'private, no-store' } });
 }

@@ -22,11 +22,12 @@ export async function adminToken() {
   return token;
 }
 
-export type Publication = { id: string; slug: string; kind: 'article' | 'devotional' | 'news'; title: string; excerpt: string | null; body: string | null; status: 'draft' | 'scheduled' | 'published' | 'archived'; published_at: string | null };
+export type Publication = { id: string; slug: string; kind: 'article' | 'devotional' | 'news'; title: string; excerpt: string | null; body: string | null; status: 'draft' | 'scheduled' | 'published' | 'archived'; published_at: string | null; image_path?: string | null };
 
 export async function publications(token?: string): Promise<Publication[]> {
   if (!configured) return [];
-  const response = await supabase('/rest/v1/publications?select=id,slug,kind,title,excerpt,body,status,published_at&order=published_at.desc.nullslast', {}, token);
+  let response = await supabase('/rest/v1/publications?select=id,slug,kind,title,excerpt,body,status,published_at,image_path&order=published_at.desc.nullslast', {}, token);
+  if (!response.ok) { const problem = await response.clone().json().catch(() => null); if (problem?.code === '42703' || problem?.code === 'PGRST204') response = await supabase('/rest/v1/publications?select=id,slug,kind,title,excerpt,body,status,published_at&order=published_at.desc.nullslast', {}, token); }
   if (!response.ok) throw new Error('Unable to load publications');
   return response.json();
 }

@@ -1,7 +1,7 @@
 import 'server-only';
 import { configured, supabase } from './supabase';
 
-export type MinistryEvent = { id: string; slug: string; title: string; description: string; venue: string; starts_at: string; ends_at: string; time_zone: string; status: 'draft' | 'scheduled' | 'published' | 'archived'; published_at: string | null; image_path?: string | null; image_alt?: string; image_caption?: string; registration_enabled?: boolean; registration_capacity?: number | null; registration_deadline?: string | null };
+export type MinistryEvent = { id: string; slug: string; title: string; description: string; venue: string; starts_at: string | null; ends_at: string | null; time_zone: string; status: 'draft' | 'scheduled' | 'published' | 'archived'; published_at: string | null; image_path?: string | null; image_alt?: string; image_caption?: string; registration_enabled?: boolean; registration_capacity?: number | null; registration_deadline?: string | null };
 const fields = 'id,slug,title,description,venue,starts_at,ends_at,time_zone,status,published_at';
 
 export async function listEvents(options: { token?: string; upcoming?: boolean; past?: boolean; newest?: boolean; limit?: number } = {}): Promise<MinistryEvent[]> {
