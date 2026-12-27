@@ -145,3 +145,6 @@ html[data-theme=dark] .brand img,.footer-logo{background:transparent;padding:0;f
 /* Keep the site menu above the dashboard toggle, and the open drawer above both. */
 .header{z-index:30}
 .admin-sidebar-menu.is-open{z-index:40}
+
+/* Offset the empty space in the logo file to align its artwork with the footer text. */
+.footer-logo{display:block;margin-left:-35px}
