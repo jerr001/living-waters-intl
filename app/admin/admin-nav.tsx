@@ -46,7 +46,7 @@ export default function AdminNav({ active }: { active: string }) {
 
   function closeMenu() { setOpen(false); toggle.current?.focus(); }
 
-  return <div className="admin-sidebar-menu">
+  return <div className={`admin-sidebar-menu${open ? ' is-open' : ''}`}>
     <button ref={toggle} className="admin-sidebar-toggle" type="button" aria-expanded={open} aria-controls="admin-sidebar-panel" onClick={() => setOpen(!open)}><Menu size={20} aria-hidden="true"/><span>Dashboard menu</span><span className="admin-sidebar-current">{activeLabel}</span></button>
     {open && <div className="admin-sidebar-backdrop" onClick={closeMenu} aria-hidden="true"/>}
     <aside ref={panel} id="admin-sidebar-panel" role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? "Dashboard menu" : undefined} className={`admin-sidebar-panel${open ? ' is-open' : ''}`}>

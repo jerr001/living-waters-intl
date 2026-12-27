@@ -141,3 +141,7 @@ html[data-theme=dark] .nav-give.is-active{background:#06669f;box-shadow:inset 0 
 
 /* Render the original logo as a light mark on dark surfaces. */
 html[data-theme=dark] .brand img,.footer-logo{background:transparent;padding:0;filter:grayscale(1) invert(1) contrast(1.7) brightness(1.5);mix-blend-mode:screen}
+
+/* Keep the site menu above the dashboard toggle, and the open drawer above both. */
+.header{z-index:30}
+.admin-sidebar-menu.is-open{z-index:40}
