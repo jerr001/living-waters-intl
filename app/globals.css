@@ -97,3 +97,6 @@ body{padding-top:88px}
 @media(prefers-reduced-motion:reduce){.admin-sidebar-panel{transition:none}}
 
 .featured-event-caption{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.direct-upload{display:grid;gap:10px}.direct-upload-current{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;overflow-wrap:anywhere}.admin-form .direct-upload-current button{padding:7px 10px;background:#e8f2f8;color:#061638}.direct-upload p{font-size:13px;line-height:1.5;margin:0;color:#526b7d}
+
+/* Keep line breaks entered in editable website text. */
+.editable-heading,.hero-copy,.welcome-copy>p:not(.eyebrow),.prayer p:not(.eyebrow),.giving p,.inner-hero h1,.inner-hero>div>p:last-child,.content-block p{white-space:pre-line}
